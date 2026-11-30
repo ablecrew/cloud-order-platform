@@ -1,0 +1,25 @@
+# Java / build
+target/
+build/
+.gradle/
+*.class
+*.jar
+
+# Terraform (keep .terraform.lock.hcl, ignore the rest)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.auto.tfvars
+secrets.tfvars
+
+# Secrets and local config
+.env
+*.pem
+*.key
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
