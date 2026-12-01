@@ -4,13 +4,15 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    mem_limit: 512m
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/orders
       DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=70"
     ports:
       - "8080:8080"
     healthcheck:
-      test: ["CMD-SHELL", "curl -fs http://localhost:8080/actuator/health/readiness || exit 1"]
+      test: [ "CMD-SHELL", "curl -fs http://localhost:8080/actuator/health/readiness || exit 1" ]
       interval: 10s
       timeout: 3s
       retries: 5
@@ -18,7 +20,9 @@ services:
 
   postgres:
     image: postgres:16
+    mem_limit: 256m
     environment:
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=95"
       POSTGRES_DB: orders
       POSTGRES_USER: orders_app
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
