@@ -1,4 +1,7 @@
-package com.dandeteddy.orderplatform.order_service.order;
+package com.dandeteddy.orderplatform.order_service.order.repository;
+
+import com.dandeteddy.orderplatform.order_service.order.entity.Order;
+import com.dandeteddy.orderplatform.order_service.order.entity.OrderStatus;
 
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;

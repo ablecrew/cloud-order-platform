@@ -1,4 +1,4 @@
-package com.dandeteddy.orderplatform.order_service.order;
+package com.dandeteddy.orderplatform.order_service.order.entity;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
